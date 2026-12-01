@@ -1,0 +1,548 @@
+/* ---------- Tokens (from image.png, light theme) ---------- */
+:root {
+  --wall: #e6d7c1; /* plaster wall behind the fridge (see background-wall.jpg) */
+  --cream: #f1e9d4;
+  --fridge: #faf7ee;
+  --paper: #fffdf6;
+  --text: #16343d;
+  --text-soft: #4a6169;
+  --accent: #c8402a;
+  --accent-2: #d4a62a;
+  --teal: #2c6370;
+  --olive: #5e6b2f;
+  --earth: #8a5a2b;
+  --line: rgba(22, 52, 61, 0.16);
+
+  --font-serif: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-invite: 'Open Sans', system-ui, sans-serif;
+  --ink: #004e7a; /* invite text colour */
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, p, dl, dd, ol, figure { margin: 0; }
+ol { padding: 0; list-style: none; }
+
+/* ---------- Stage: a close-up photo of the fridge door ----------
+   src/assets/fridge.jpg (1024x1536) is cut into a fixed top (handle, note, pin)
+   and a plain bottom that stretches, so the door grows to hold its contents.
+   --k is "CSS px per source pixel"; everything is placed in source-pixel units
+   so it stays glued to the photo at any size. */
+.wall {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100dvh;
+  background: var(--wall) url('./assets/background-wall.jpg') center / cover no-repeat;
+}
+
+.stage {
+  /* mobile: the photo is wider than the screen, so we see the middle of the door */
+  --P: calc(100vw * 1.33);
+  --k: calc(var(--P) / 1024);
+  position: relative;
+  width: 100%;
+  overflow: clip;
+}
+@media (min-width: 700px) {
+  .stage {
+    --P: min(50rem, calc(100vw - 3rem));
+    width: var(--P);
+    box-shadow: 0 30px 70px -20px rgba(70, 45, 20, 0.5), 0 0 0 1px rgba(70, 45, 20, 0.2);
+  }
+}
+
+.plate {
+  --rem: calc(var(--k) * 23.5); /* invite text scale: sized to the note in the photo */
+  --m: calc(var(--k) * 26);   /* magnet + polaroid scale */
+  position: relative;
+  width: var(--P);
+  margin-left: calc(var(--k) * -121); /* mobile crop: centres the note on screen */
+  min-height: max(calc(var(--k) * 1536), 100dvh); /* fridge always fills the screen */
+}
+@media (min-width: 700px) {
+  .plate { margin-left: 0; }
+}
+
+.plate__bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.plate__bg--head { top: 0; height: calc(var(--k) * 1100); background-image: url('./assets/door-head.webp'); }
+.plate__bg--tail { top: calc(var(--k) * 1100); bottom: 0; background-image: url('./assets/door-tail.webp'); }
+
+/* film grain across the photo and everything stuck to it */
+.plate__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: url('./assets/grain.png');
+  background-size: 200px;
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+}
+
+/* the blank note in the photo: corners ~ (295,474) (733,490) (715,948) (280,935), tilted ~ +2.1deg.
+   The box is the writable area: inside the paper's margins and below the pin (~520,490). */
+.plate__note {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--k) * 321);
+  top: calc(var(--k) * 530); /* starts below the pin */
+  width: calc(var(--k) * 370);
+  height: calc(var(--k) * 400);
+  rotate: 2.1deg;
+}
+
+/* Anything stuck to the door is placed in photo pixels via --x / --y */
+.polaroid,
+.magnet {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--k) * var(--x));
+  top: calc(var(--k) * var(--y));
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The invite (printed on the note) ----------
+   Matches the printed save-the-date: centred caps, wide tracking, Open Sans Regular. */
+.paper {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(1.9 * var(--rem));
+  font-family: var(--font-invite);
+  font-weight: 400;
+  font-size: calc(0.88 * var(--rem));
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.paper > * {
+  font: inherit;
+  letter-spacing: inherit;
+}
+/* "please save the date" sits apart from the details */
+.paper__save { margin-top: calc(1.1 * var(--rem)); }
+
+/* ---------- Polaroids ---------- */
+.polaroid {
+  filter: sepia(0.14) saturate(0.92) contrast(0.97);
+  --r: 0deg;
+  width: calc(var(--k) * 250);
+  padding: calc(0.6 * var(--m)) calc(0.6 * var(--m)) 0;
+  background: #fff;
+  border-radius: 2px;
+  transform: rotate(var(--r));
+  box-shadow:
+    0 1px 1px rgba(50, 35, 15, 0.15),
+    0 12px 20px -8px rgba(50, 35, 15, 0.35);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--wall);
+}
+.polaroid figcaption {
+  padding: calc(0.3 * var(--m)) 0 calc(0.45 * var(--m));
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: calc(1.4 * var(--m));
+  line-height: 1.3;
+}
+/* clickable polaroids: only a hover lift, no idle animation */
+.polaroid--clickable {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.polaroid--clickable:hover {
+  transform: rotate(var(--r)) translateY(-4px) scale(1.04);
+  box-shadow:
+    0 1px 1px rgba(50, 35, 15, 0.15),
+    0 18px 26px -8px rgba(50, 35, 15, 0.45);
+}
+.polaroid__hit {
+  position: absolute;
+  inset: 0;
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+.polaroid__hit:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 4px; }
+
+/* speech bubble (Lola's "Meow"): sits above the polaroid's top-right, tail pointing down at it */
+.polaroid__bubble-slot {
+  position: absolute;
+  bottom: 100%;
+  left: 55%;
+  pointer-events: none;
+}
+.bubble {
+  position: relative;
+  display: block;
+  margin-bottom: calc(0.5 * var(--m));
+  padding: calc(0.3 * var(--m)) calc(0.9 * var(--m)) calc(0.15 * var(--m));
+  background: #fff;
+  border-radius: calc(1.1 * var(--m));
+  box-shadow: 0 3px 8px rgba(50, 35, 15, 0.3);
+  color: var(--text);
+  font: 600 calc(1.7 * var(--m))/1.2 var(--font-hand);
+  white-space: nowrap;
+  transform-origin: 10% 100%;
+  animation: bubble-pop 0.25s ease-out;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 18%;
+  bottom: calc(-0.28 * var(--m));
+  width: calc(0.6 * var(--m));
+  height: calc(0.6 * var(--m));
+  background: #fff;
+  transform: rotate(45deg) skew(10deg, 10deg);
+  border-radius: 0 0 2px 0;
+}
+@keyframes bubble-pop {
+  from { opacity: 0; scale: 0.6; }
+  to { opacity: 1; scale: 1; }
+}
+.hand-heart {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.3em;
+  vertical-align: -0.2em;
+}
+/* Silver dome pin, like the one holding the note in the photo: warm chrome with a cool
+   reflection up top and a soft shadow on the paper below. */
+.polaroid .pin {
+  position: absolute;
+  top: calc(var(--k) * -11);
+  left: 50%;
+  width: calc(var(--k) * 40);
+  height: calc(var(--k) * 40);
+  translate: -50% 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 22% 15% at 34% 31%, rgba(195, 218, 242, 0.95), rgba(195, 218, 242, 0) 100%),
+    radial-gradient(ellipse 40% 36% at 55% 58%, rgba(28, 24, 18, 0.8), rgba(28, 24, 18, 0) 100%),
+    radial-gradient(circle at 38% 30%, #efe8cf 0%, #bdb393 28%, #7d765f 60%, #b8ad8c 88%, #8c836b 100%);
+  box-shadow:
+    inset 0 -2px 2px rgba(255, 250, 230, 0.55),
+    0 1px 1px rgba(30, 25, 15, 0.45),
+    1px 8px 7px -3px rgba(40, 40, 55, 0.45);
+}
+
+/* ---------- Magnets ----------
+   Photos of our real fridge magnets (transparent PNGs). The handwritten label sits on a
+   strip of paper so it stays readable against the steel. */
+.magnet {
+  --r: 0deg;
+  --size: calc(var(--k) * var(--s, 150));
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(0.3 * var(--m));
+  width: var(--size);
+  color: var(--text);
+  transform: rotate(var(--r));
+  transition: transform 0.15s ease;
+}
+.magnet img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* follows the die-cut outline of each magnet */
+  filter: drop-shadow(0 1px 1px rgba(30, 20, 10, 0.4)) drop-shadow(0 9px 8px rgba(30, 20, 10, 0.32));
+}
+.magnet__label {
+  padding: calc(0.1 * var(--m)) calc(0.5 * var(--m)) 0;
+  background: rgba(255, 253, 246, 0.92);
+  border-radius: 2px;
+  box-shadow: 0 2px 3px rgba(30, 20, 10, 0.25);
+  font: 500 calc(1.05 * var(--m))/1.2 var(--font-hand);
+  white-space: nowrap;
+  rotate: -1.5deg;
+}
+.magnet:hover { transform: rotate(var(--r)) translateY(-3px) scale(1.06); }
+
+/* Clickable magnets each have their own attention-grabbing animation: one grows, one jerks
+   side to side, one glows. They share a 4s cycle and start together, so they stay in sync.
+   Grow rests for part of each cycle; the jerk and glow magnets run continuously.
+   The static magnet is a <div>, so it's excluded. */
+button.magnet img {
+  animation-duration: 4s;
+  animation-iteration-count: infinite;
+}
+button.magnet--grow img { animation-name: magnet-grow; animation-timing-function: ease-in-out; }
+button.magnet--jerk img { animation-name: magnet-jerk; animation-timing-function: steps(1, end); } /* hard jumps, not smooth */
+button.magnet--glow img { animation-name: magnet-glow; animation-duration: 2s; animation-timing-function: ease-in-out; }
+button.magnet:hover img,
+button.magnet:focus-visible img {
+  animation-play-state: paused;
+}
+
+@keyframes magnet-grow {
+  0%, 40%, 100% { scale: 1; }
+  10%, 30% { scale: 1.14; }
+  20% { scale: 1.2; }
+}
+
+/* Clockwork: 16 equal ticks per cycle (one every 0.25s), alternating between the same two angles.
+   steps(1) holds each angle until the next keyframe, so every tick is a hard, even snap, like a
+   wind-up toy. It ticks for the whole cycle rather than bursting and stopping. */
+@keyframes magnet-jerk {
+  0% { rotate: -6deg; }
+  25% { rotate: 6deg; }
+  50% { rotate: -6deg; }
+  75% { rotate: 6deg; }
+  100% { rotate: -6deg; }
+}
+
+/* Glow: a continuous breathing pulse with no rest. It runs at 2s (two pulses per 4s cycle), so it
+   stays in step with the others but has its own rhythm, distinct from the grow magnet's. */
+@keyframes magnet-glow {
+  0%, 100% {
+    filter: drop-shadow(0 1px 1px rgba(30, 20, 10, 0.4)) drop-shadow(0 9px 8px rgba(30, 20, 10, 0.32))
+      drop-shadow(0 0 2px rgba(212, 166, 42, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 1px 1px rgba(30, 20, 10, 0.4)) drop-shadow(0 9px 8px rgba(30, 20, 10, 0.32))
+      drop-shadow(0 0 18px rgba(212, 166, 42, 1));
+  }
+}
+.magnet:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 0.5rem; }
+
+
+/* ---------- Modal (Radix Dialog) ---------- */
+.modal__overlay {
+  position: fixed;
+  z-index: 100; /* above the door photo and everything stuck to it */
+  inset: 0;
+  background: rgba(22, 52, 61, 0.55);
+}
+.modal {
+  position: fixed;
+  z-index: 101;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(92vw, 32rem);
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--paper);
+  border-radius: 1rem;
+  box-shadow: 0 30px 60px -20px rgba(22, 52, 61, 0.6);
+}
+.modal__title {
+  margin: 0 2.5rem 0.25rem 0;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+.modal__desc { margin-bottom: 0.5rem; color: var(--text-soft); font-size: 0.95rem; }
+.modal__body { margin-top: 1rem; }
+.modal__body p + p { margin-top: 0.75rem; }
+.modal__close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.modal__close:hover { background: var(--cream); }
+.modal__close:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+/* form */
+.form label,
+.form legend {
+  display: block;
+  margin-bottom: 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.form fieldset { margin: 0 0 0.85rem; padding: 0; border: 0; }
+.form fieldset legend { margin-bottom: 0.4rem; padding: 0; }
+.form .radio { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; font-weight: 400; font-size: 1rem; }
+.form .radio input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
+.form input:not([type='radio']),
+.form textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid rgba(22, 52, 61, 0.45);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--text);
+  font: 400 1rem var(--font-sans);
+}
+.form input:focus-visible,
+.form textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.optional { font-weight: 400; color: var(--text-soft); }
+
+.btn {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font: 600 1rem var(--font-sans);
+  cursor: pointer;
+}
+.btn:hover { background: #ad3420; }
+.btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+.confirm__big { margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.8rem; color: var(--olive); }
+
+/* faq */
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { padding: 0.85rem 0; font-weight: 600; cursor: pointer; }
+.faq summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.faq details p { margin: 0 0 0.9rem; color: var(--text-soft); }
+
+/* map */
+.map { aspect-ratio: 4 / 3; border-radius: 0.5rem; overflow: hidden; background: var(--wall); }
+.map iframe { width: 100%; height: 100%; border: 0; }
+
+.placeholder {
+  padding: 0.75rem 1rem;
+  border: 1.5px dashed var(--line);
+  border-radius: 0.5rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+/* our story: slideshow + timeline */
+.slides__frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background: var(--cream);
+}
+.slides__frame img,
+.slides__placeholder { width: 100%; height: 100%; }
+.slides__frame img { object-fit: cover; }
+.slides__placeholder {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed var(--line);
+  border-radius: 0.5rem;
+  color: var(--text-soft);
+  font: 500 1.6rem var(--font-hand);
+}
+.slides__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 253, 246, 0.9);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(22, 52, 61, 0.3);
+  cursor: pointer;
+}
+.slides__nav--prev { left: 0.5rem; }
+.slides__nav--next { right: 0.5rem; }
+.slides__nav:hover { background: #fff; }
+.slides__nav:focus-visible,
+.slides__dot:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.slides__caption { margin-top: 0.6rem; text-align: center; color: var(--text-soft); font-size: 0.9rem; }
+.slides__dots { display: flex; justify-content: center; gap: 0.25rem; margin-top: 0.25rem; }
+.slides__dot {
+  position: relative;
+  width: 1.5rem; /* roomy tap target; the visible dot is drawn below */
+  height: 1.5rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.slides__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0.5rem;
+  border-radius: 50%;
+  background: var(--line);
+}
+.slides__dot[aria-current='true']::after { background: var(--accent); }
+
+.story__heading { margin: 1.25rem 0 0.5rem; font: 500 1.3rem var(--font-serif); }
+.timeline { position: relative; margin: 0; padding-left: 1.25rem; border-left: 2px solid var(--line); }
+.timeline li { position: relative; display: grid; gap: 0.1rem; padding-bottom: 1rem; }
+.timeline li::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.25rem - 6px);
+  top: 0.4rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.timeline__when { color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; }
+.timeline li span:last-child { color: var(--text-soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid--clickable { transition: none; }
+  .bubble { animation: none; }
+  .magnet { transition: none; }
+  button.magnet img { animation: none; }
+}
