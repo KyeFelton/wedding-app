@@ -1,7 +1,10 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import us from '../assets/us-polaroid.jpg'
-import lola from '../assets/lola-polaroid.jpg'
+import slide2 from '../assets/slideshow/2.jpeg'
+import slide3 from '../assets/slideshow/3.jpeg'
+import slide4 from '../assets/slideshow/4.jpeg'
+import kiln from '../assets/kiln.jpg'
 
 export function RSVPForm() {
   const [sent, setSent] = useState(false)
@@ -41,8 +44,8 @@ export function RSVPForm() {
         <input type="email" name="email" autoComplete="email" required />
       </label>
       <label>
-        Dietary requirements
-        <input name="dietary" placeholder="None, or let us know" />
+        Dietary requirements <span className="optional">(optional)</span>
+        <input name="dietary" />
       </label>
       <label>
         Song request <span className="optional">(optional)</span>
@@ -59,75 +62,94 @@ export function RSVPForm() {
   )
 }
 
-const faqs = [
-  ['Is this reception only?', 'Yes. The ceremony is private.'],
-  ['Dress code?', 'TBC. Think cocktail / smart formal. Teal, cream and warm tones are welcome.'],
-  ['Where should I stay?', 'There’s a 15% discount if you stay at Ace Hotel. Booking details to come.'],
-  ['Can I bring a plus one or kids?', 'Sorry, no. Space is limited and the invitation is for the named guests only (adults-only).'],
-  ['Parking and transport?', 'TBC. See the map for the venue location.'],
-  ['Dietary or accessibility needs?', 'Please let us know in the RSVP form.'],
-  ['Gifts?', 'There will be a wishing well on the night.'],
-]
-
 export function FAQ() {
   return (
     <div className="faq">
-      {faqs.map(([q, a]) => (
-        <details key={q}>
-          <summary>{q}</summary>
-          <p>{a}</p>
-        </details>
-      ))}
+      <details>
+        <summary>Will there be a ceremony?</summary>
+        <p>The event will our reception only. We plan on a simple ceremony to sign our marriage certificate at a NSW Registry earlier in the day. Only immediate family will be attending.</p>
+      </details>
+      <details>
+        <summary>Dress code</summary>
+        <p>Preferably formal attire.</p>
+      </details>
+      <details>
+        <summary>Where to stay?</summary>
+        <p>There is a 15% discount if you stay at the Ace Hotel. We can provide a booking code down the line. Otherwise the venue is in the city, so there are many options for an overnight stay.</p>
+      </details>
+      <details>
+        <summary>Can I bring a plus one or my children?</summary>
+        <p>Unfortunately space is limited. We kindly ask only named guests on your invitation.</p>
+      </details>
+      <details>
+        <summary>Dietary requirements</summary>
+        <p>Please complete the RSVP form to state any dietary requirements.</p>
+      </details>
+      <details>
+        <summary>Accessibility needs</summary>
+        <p>Kiln is wheelchair accessible. Let us know if you need any specific accessibility requirements.</p>
+      </details>
+      <details>
+        <summary>Gifts</summary>
+        <p>We are very grateful you will be spending the day with us. If you do wish to give a gift, we will have a wishing well at the venue.</p>
+      </details>
+      <details>
+        <summary>Additional questions?</summary>
+        <p>Feel free to reach out to either of us if you have any more questions. You can also leave a note in the RSVP form.</p>
+      </details>
     </div>
   )
 }
 
-export function MapEmbed() {
-  // Only mounted while the modal is open, so the iframe is effectively lazy-loaded.
+export function Event() {
   return (
-    <div className="map">
-      <iframe
-        title="Map of Ace Hotel Sydney"
-        src="https://www.google.com/maps?q=Ace+Hotel+Sydney&output=embed"
-        loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
-      />
+    <div>
+      <p>Kiln opens its doors at 6pm. Please aim to get to there <strong>before 6.15pm</strong> to ensure everything runs smoothly. If you wish to arrive earlier, the <a href="https://acehotel.com/sydney/eat-drink/the-lobby/">Lobby Bar</a> on the ground floor is open - feel free to grab a drink.</p>
+      <p>The wedding will be reception only. We plan to sign our marriage certificate at a NSW Registry earlier in the day. Only immediate family will be attending.</p>
     </div>
   )
 }
 
-export function Stay() {
+export function Venue() {
   return (
-    <>
-      <p>Stay where the party is. Ace Hotel is offering our guests 15% off.</p>
-      <p className="placeholder">Booking link / code and expiry date: TBC</p>
-    </>
-  )
-}
-
-export function Wishing() {
-  return (
-    <p>
-      Your company is the best gift. If you’d like to give something anyway, there will be a wishing well on the night.
-    </p>
+    <div>
+      <p>The reception will be held at Kiln, a rooftop restaurant and bar on the 18th floor of the Ace Hotel in Surry Hills.</p>
+      <div className="modal__image">
+        <img src={kiln} alt="Kiln restaurant, Ace Hotel, Sydney" />
+      </div>
+      <p>For more details, check out their <a href="https://acehotel.com/sydney/frequently-asked-questions/">FAQ</a>.</p>
+      <h3>How to get there?</h3>
+      <p>Kiln is located at 47 – 53 Wentworth Ave, Sydney, NSW 2000, Australia. It is within walking distance of Central Station.</p>
+      <div className="map">
+        <iframe
+          title="Map of Ace Hotel Sydney"
+          src="https://www.google.com/maps?q=Ace+Hotel+Sydney&output=embed"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+      <h3>Parking</h3>
+      <p>Unfortunately there is not onsite parking, however there are parking garages in the CBD area. Ace Hotel guests are offered a special rate of $50 per 24-hour period at Goulburn Street Car Park.</p>
+    </div>
   )
 }
 
 // ---- Our story: slideshow + timeline (placeholder content: swap in real photos and dates) ----
 
 const slides = [
-  { src: us, alt: 'Katharine and Kye', caption: 'Katharine and Kye' },
-  { alt: 'Placeholder photo', caption: 'Photo 2: TBC' },
-  { src: lola, alt: 'Lola the cat', caption: 'Lola, our cat' },
-  { alt: 'Placeholder photo', caption: 'Photo 4: TBC' },
+  { src: us, alt: 'Katharine and Kye' },
+  { src: slide2, alt: 'Photo 2' },
+  { src: slide3, alt: 'Photo 3' },
+  { src: slide4, alt: 'Photo 4' },
 ]
 
 const timeline = [
-  ['TBC', 'How we met', 'Placeholder: the story of how it all started.'],
-  ['TBC', 'Our first date', 'Placeholder: where we went and what we remember.'],
-  ['TBC', 'Lola joins the family', 'Placeholder: the day our cat moved in.'],
-  ['TBC', 'The proposal', 'Placeholder: how the question was asked.'],
-  ['2027', 'The wedding', 'Placeholder: celebrating with you at Kiln, Ace Hotel.'],
+  ['Feb 2020', 'How we met', 'INFO3333. Our tutor, Leonard, moved Kye from one group of five to another group of five. Luckily, Katharine was in his new group.'],
+  ['Jun 2020', 'Our first date', 'We had dinner at a Malaysian restaurant in Chatswood. Kye ordered a laksa and wore a white t-shirt. Katharine ordered a fried dish that was too spicy for her.'],
+  ['Jan 2023', 'We move in together', 'Our first apartment together was in Chippendale. It was close to the University of Sydney although we were both out of University and working full time at this point.'],
+  ['Apr 2024', 'We buy an apartment', 'We move down the road to our new aparment in Surry Hills. This is our home now. We are slowing making it our own by adding art, furniture, boardgames, and a cat...'],
+  ['Feb 2025', 'Lola joins the family', 'We welcome a shy cat called Hoisin from the local shelter into our home. Her new government name is now Lola Banana Felton Xu. She responds to nothing else except food.'],
+  ['Dec 2025', 'The proposal', 'Kye surprised Katharine on a weekend in December. He asked Katharine if she wanted to walk to Carriagework markets and buy flowers, and then have lunch at Kyiv Social which he had made a reservation for. These activities were music to Katharine ears. They walk through the University of Sydney and sit on a table near the Old School Building. Kye gets on one knee and proposes to Katharine, to which she says yes, of course!'],
 ]
 
 function Slideshow() {
@@ -161,9 +183,6 @@ function Slideshow() {
           <ChevronRight aria-hidden="true" size={22} />
         </button>
       </div>
-      <p className="slides__caption" aria-live="polite">
-        {slide.caption} ({i + 1} of {slides.length})
-      </p>
       <div className="slides__dots">
         {slides.map((s, n) => (
           <button
@@ -184,7 +203,6 @@ export function OurStory() {
   return (
     <>
       <Slideshow />
-      <h3 className="story__heading">Our timeline</h3>
       <ol className="timeline">
         {timeline.map(([when, title, text]) => (
           <li key={title}>

@@ -13,10 +13,8 @@
   --earth: #8a5a2b;
   --line: rgba(22, 52, 61, 0.16);
 
-  --font-serif: 'Fraunces Variable', Georgia, serif;
-  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font: 'Open Sans', system-ui, sans-serif;
   --font-hand: 'Caveat', cursive;
-  --font-invite: 'Open Sans', system-ui, sans-serif;
   --ink: #004e7a; /* invite text colour */
 
   color-scheme: light;
@@ -32,12 +30,15 @@ body {
   margin: 0;
   background: var(--wall);
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, p, dl, dd, ol, figure { margin: 0; }
+p, dl, dd, ol, figure { margin: 0; }
+
+h1, h2, h3, h4, h5, h6 { margin: 1.2rem 0 0.5rem 0; }
+
 ol { padding: 0; list-style: none; }
 
 /* ---------- Stage: a close-up photo of the fridge door ----------
@@ -143,7 +144,7 @@ ol { padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   gap: calc(1.9 * var(--rem));
-  font-family: var(--font-invite);
+  font-family: var(--font);
   font-weight: 400;
   font-size: calc(0.88 * var(--rem));
   line-height: 1.2;
@@ -187,6 +188,9 @@ ol { padding: 0; list-style: none; }
   font-size: calc(1.4 * var(--m));
   line-height: 1.3;
 }
+.polaroid--lola figcaption {
+  font-family: var(--font-hand);
+}
 /* clickable polaroids: only a hover lift, no idle animation */
 .polaroid--clickable {
   transition: transform 0.15s ease, box-shadow 0.15s ease;
@@ -208,11 +212,11 @@ ol { padding: 0; list-style: none; }
 }
 .polaroid__hit:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 4px; }
 
-/* speech bubble (Lola's "Meow"): sits above the polaroid's top-right, tail pointing down at it */
+/* speech bubble (Lola's "Meow"): sits above the polaroid's top-right */
 .polaroid__bubble-slot {
   position: absolute;
-  bottom: 100%;
-  left: 55%;
+  bottom:30%;
+  left: 65%;
   pointer-events: none;
 }
 .bubble {
@@ -224,7 +228,7 @@ ol { padding: 0; list-style: none; }
   border-radius: calc(1.1 * var(--m));
   box-shadow: 0 3px 8px rgba(50, 35, 15, 0.3);
   color: var(--text);
-  font: 600 calc(1.7 * var(--m))/1.2 var(--font-hand);
+  font: 400 calc(1.2 * var(--m))/1.2 var(--font);
   white-space: nowrap;
   transform-origin: 10% 100%;
   animation: bubble-pop 0.25s ease-out;
@@ -232,13 +236,12 @@ ol { padding: 0; list-style: none; }
 .bubble::after {
   content: '';
   position: absolute;
-  left: 18%;
-  bottom: calc(-0.28 * var(--m));
+  left: calc(-0.5 * var(--m));
+  top: 18%;
   width: calc(0.6 * var(--m));
   height: calc(0.6 * var(--m));
   background: #fff;
-  transform: rotate(45deg) skew(10deg, 10deg);
-  border-radius: 0 0 2px 0;
+  clip-path: polygon(0 0, 100% 50%, 100% 100%);
 }
 @keyframes bubble-pop {
   from { opacity: 0; scale: 0.6; }
@@ -256,18 +259,32 @@ ol { padding: 0; list-style: none; }
   position: absolute;
   top: calc(var(--k) * -11);
   left: 50%;
-  width: calc(var(--k) * 40);
-  height: calc(var(--k) * 40);
+  width: calc(var(--k) * 30);
+  height: calc(var(--k) * 30);
   translate: -50% 0;
   border-radius: 50%;
-  background:
-    radial-gradient(ellipse 22% 15% at 34% 31%, rgba(195, 218, 242, 0.95), rgba(195, 218, 242, 0) 100%),
-    radial-gradient(ellipse 40% 36% at 55% 58%, rgba(28, 24, 18, 0.8), rgba(28, 24, 18, 0) 100%),
-    radial-gradient(circle at 38% 30%, #efe8cf 0%, #bdb393 28%, #7d765f 60%, #b8ad8c 88%, #8c836b 100%);
   box-shadow:
     inset 0 -2px 2px rgba(255, 250, 230, 0.55),
     0 1px 1px rgba(30, 25, 15, 0.45),
-    1px 8px 7px -3px rgba(40, 40, 55, 0.45);
+    2px 16px 14px -6px rgba(40, 40, 55, 0.45);
+}
+
+.polaroid--glow { 
+  animation-name: polaroid-glow; 
+  animation-duration: 4s; 
+  animation-timing-function: ease-in-out; 
+  animation-iteration-count: infinite;
+}
+
+@keyframes polaroid-glow {
+  0%, 100% {
+    filter: drop-shadow(0 1px 1px rgba(30, 20, 10, 0.4)) drop-shadow(0 9px 8px rgba(30, 20, 10, 0.32))
+      drop-shadow(0 0 2px rgba(212, 166, 42, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 1px 1px rgba(30, 20, 10, 0.4)) drop-shadow(0 9px 8px rgba(30, 20, 10, 0.32))
+      drop-shadow(0 0 18px rgba(212, 166, 42, 1));
+  }
 }
 
 /* ---------- Magnets ----------
@@ -302,9 +319,12 @@ ol { padding: 0; list-style: none; }
   background: rgba(255, 253, 246, 0.92);
   border-radius: 2px;
   box-shadow: 0 2px 3px rgba(30, 20, 10, 0.25);
-  font: 500 calc(1.05 * var(--m))/1.2 var(--font-hand);
+  font: 400 calc(1.05 * var(--m))/1.2 var(--font);
   white-space: nowrap;
   rotate: -1.5deg;
+}
+.magnet--event-details img {
+  translate: 0 calc(0.2 * var(--m));
 }
 .magnet:hover { transform: rotate(var(--r)) translateY(-3px) scale(1.06); }
 
@@ -318,7 +338,8 @@ button.magnet img {
 }
 button.magnet--grow img { animation-name: magnet-grow; animation-timing-function: ease-in-out; }
 button.magnet--jerk img { animation-name: magnet-jerk; animation-timing-function: steps(1, end); } /* hard jumps, not smooth */
-button.magnet--glow img { animation-name: magnet-glow; animation-duration: 2s; animation-timing-function: ease-in-out; }
+button.magnet--translate-y img { animation-name: magnet-translate-y; animation-duration: 2s; animation-timing-function: ease-in-out; }
+button.magnet--translate-x img { animation-name: magnet-translate-x; animation-duration: 2s; animation-timing-function: ease-in-out; }
 button.magnet:hover img,
 button.magnet:focus-visible img {
   animation-play-state: paused;
@@ -330,9 +351,6 @@ button.magnet:focus-visible img {
   20% { scale: 1.2; }
 }
 
-/* Clockwork: 16 equal ticks per cycle (one every 0.25s), alternating between the same two angles.
-   steps(1) holds each angle until the next keyframe, so every tick is a hard, even snap, like a
-   wind-up toy. It ticks for the whole cycle rather than bursting and stopping. */
 @keyframes magnet-jerk {
   0% { rotate: -6deg; }
   25% { rotate: 6deg; }
@@ -341,20 +359,28 @@ button.magnet:focus-visible img {
   100% { rotate: -6deg; }
 }
 
-/* Glow: a continuous breathing pulse with no rest. It runs at 2s (two pulses per 4s cycle), so it
-   stays in step with the others but has its own rhythm, distinct from the grow magnet's. */
-@keyframes magnet-glow {
+@keyframes magnet-translate-y {
   0%, 100% {
-    filter: drop-shadow(0 1px 1px rgba(30, 20, 10, 0.4)) drop-shadow(0 9px 8px rgba(30, 20, 10, 0.32))
-      drop-shadow(0 0 2px rgba(212, 166, 42, 0.2));
+    transform: translateY(-3px);
   }
   50% {
-    filter: drop-shadow(0 1px 1px rgba(30, 20, 10, 0.4)) drop-shadow(0 9px 8px rgba(30, 20, 10, 0.32))
-      drop-shadow(0 0 18px rgba(212, 166, 42, 1));
+    transform: translateY(3px);
   }
 }
-.magnet:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 0.5rem; }
 
+@keyframes magnet-translate-x {
+  0%, 100% {
+    transform: translateX(3px);
+  }
+  10% {
+    transform: translateX(-5px);
+  }
+  65% {
+    transform: translateX(0px);
+  }
+}
+
+.magnet:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 0.5rem; }
 
 /* ---------- Modal (Radix Dialog) ---------- */
 .modal__overlay {
@@ -379,7 +405,6 @@ button.magnet:focus-visible img {
 }
 .modal__title {
   margin: 0 2.5rem 0.25rem 0;
-  font-family: var(--font-serif);
   font-size: 1.8rem;
   font-weight: 500;
   line-height: 1.15;
@@ -426,7 +451,7 @@ button.magnet:focus-visible img {
   border-radius: 0.5rem;
   background: #fff;
   color: var(--text);
-  font: 400 1rem var(--font-sans);
+  font: 400 1rem var(--font);
 }
 .form input:focus-visible,
 .form textarea:focus-visible { outline: 3px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
@@ -440,13 +465,13 @@ button.magnet:focus-visible img {
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
-  font: 600 1rem var(--font-sans);
+  font: 600 1rem var(--font);
   cursor: pointer;
 }
 .btn:hover { background: #ad3420; }
 .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 
-.confirm__big { margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: 1.8rem; color: var(--olive); }
+.confirm__big { margin-bottom: 0.5rem; font-family: var(--font); font-size: 1.8rem; color: var(--olive); }
 
 /* faq */
 .faq details { border-bottom: 1px solid var(--line); }
@@ -454,8 +479,12 @@ button.magnet:focus-visible img {
 .faq summary:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
 .faq details p { margin: 0 0 0.9rem; color: var(--text-soft); }
 
+/* modal image */
+.modal__image { margin: 1rem 0; aspect-ratio: 4 / 3; border-radius: 0.5rem; overflow: hidden; background: var(--wall); }
+.modal__image img { width: 100%; height: 100%; object-fit: cover; }
+
 /* map */
-.map { aspect-ratio: 4 / 3; border-radius: 0.5rem; overflow: hidden; background: var(--wall); }
+.map { margin: 1rem 0; aspect-ratio: 4 / 3; border-radius: 0.5rem; overflow: hidden; background: var(--wall); }
 .map iframe { width: 100%; height: 100%; border: 0; }
 
 .placeholder {
@@ -483,7 +512,7 @@ button.magnet:focus-visible img {
   border: 1.5px dashed var(--line);
   border-radius: 0.5rem;
   color: var(--text-soft);
-  font: 500 1.6rem var(--font-hand);
+  font: 500 1.6rem var(--font);
 }
 .slides__nav {
   position: absolute;
@@ -524,7 +553,7 @@ button.magnet:focus-visible img {
 }
 .slides__dot[aria-current='true']::after { background: var(--accent); }
 
-.story__heading { margin: 1.25rem 0 0.5rem; font: 500 1.3rem var(--font-serif); }
+.story__heading { margin: 1.25rem 0 0.5rem; font: 500 1.3rem var(--font); }
 .timeline { position: relative; margin: 0; padding-left: 1.25rem; border-left: 2px solid var(--line); }
 .timeline li { position: relative; display: grid; gap: 0.1rem; padding-bottom: 1rem; }
 .timeline li::before {

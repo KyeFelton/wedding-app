@@ -4,19 +4,24 @@ import Polaroid from './components/Polaroid.jsx'
 import Paper from './components/Paper.jsx'
 import HandHeart from './components/HandHeart.jsx'
 import Modal from './components/Modal.jsx'
-import { FAQ, MapEmbed, RSVPForm, OurStory } from './components/modals.jsx'
+import { FAQ, Venue, Event, RSVPForm, OurStory } from './components/modals.jsx'
 import us from './assets/us-polaroid.jpg'
-import lola from './assets/lola-polaroid.jpg'
+import lola from './assets/lola-2.jpeg'
 import pandaMagnet from './assets/panda-magnet.png'
 import sydneyMagnet from './assets/sydney-magnet.png'
 import mushroomMagnet from './assets/mushroom-magnet.png'
 import catMagnet from './assets/cat-magnet.png'
+import sabahMagnet from './assets/sabah-magnet.png'
+import carcassonneMagnet from './assets/carcassonne-magnet.png'
+import nepalMagnet from './assets/nepal-magnet.png'
+import londonMagnet from './assets/london-magnet.png'
 
 const modals = {
   rsvp: { title: 'RSVP', description: 'Each guest replies individually. Please respond by 2 April 2027.', body: <RSVPForm /> },
   faq: { title: 'FAQ', body: <FAQ /> },
   story: { title: 'Our story', description: 'Katharine and Kye', body: <OurStory /> },
-  map: { title: 'Find us', description: 'Kiln, Ace Hotel, Sydney', body: <MapEmbed /> },
+  venue: { title: 'Venue', body: <Venue /> },
+  event: { title: 'Event details', body: <Event /> },
 }
 
 export default function App() {
@@ -47,14 +52,17 @@ export default function App() {
           <Magnet src={pandaMagnet} label="RSVP" x={655} y={885} size={150} rotate={-6} animation="grow" onClick={() => setOpenId('rsvp')} />
 
           {/* Everything else is scattered around the note (x / y in photo pixels, 1024 wide) */}
-          <Polaroid src={us} alt="Katharine and Kye" caption={<HandHeart />} x={165} y={185} rotate={-5} label="Our story" onClick={() => setOpenId('story')} />
-          <Polaroid src={lola} alt="Lola" caption="Lola, our cat" x={575} y={1150} rotate={4} label="Say hi to Lola" onClick={meowAtLola} bubble={meow ? 'Meow' : null} />
+          <Polaroid src={us} alt="Katharine and Kye" caption={<HandHeart />} x={165} y={185} rotate={-5} label="Our story" className="polaroid--glow" onClick={() => setOpenId('story')} />
+          <Polaroid src={lola} alt="Lola" caption="lola" x={575} y={1190} rotate={4} label="Say hi to Lola" onClick={meowAtLola} bubble={meow ? 'Meow' : null} className="polaroid--lola" />
 
-          <Magnet src={sydneyMagnet} label="Find us" x={640} y={235} rotate={-7} animation="jerk" onClick={() => setOpenId('map')} />
-          <Magnet src={mushroomMagnet} label="FAQ" x={140} y={640} size={140} rotate={-5} animation="glow" onClick={() => setOpenId('faq')} />
+          <Magnet src={sydneyMagnet} label="Venue" x={640} y={235} rotate={-7} animation="jerk" onClick={() => setOpenId('venue')} />
+          <Magnet src={mushroomMagnet} label="FAQ" x={140} y={640} size={140} rotate={-5} animation="translate-y" onClick={() => setOpenId('faq')} />
           {/* Decorative only: no onClick, so it's static and not clickable */}
-          <Magnet src={catMagnet} x={225} y={1190} rotate={5} />
-
+          <Magnet src={catMagnet} x={305} y={1320} rotate={5} size={200} />
+          <Magnet src={londonMagnet} label="Event details" x={700} y={490} rotate={1} animation="translate-x" onClick={() => setOpenId('event')} className="magnet--event-details" />
+          <Magnet src={sabahMagnet} x={221} y={1000} rotate={10} size={200} />
+          {/* <Magnet src={carcassonneMagnet} x={772} y={590} rotate={8} /> */}
+          {/* <Magnet src={nepalMagnet} x={172} y={1090} rotate={10} /> */}
           <span className="plate__grain" aria-hidden="true" />
         </div>
       </div>

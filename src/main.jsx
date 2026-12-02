@@ -5,6 +5,7 @@ import '@fontsource-variable/dm-sans'
 import '@fontsource/open-sans/latin-400.css'
 import '@fontsource/caveat/500.css'
 import '@fontsource/caveat/700.css'
+import '@fontsource/courier-prime/400.css'
 import './index.css'
 import App from './App.jsx'
 
