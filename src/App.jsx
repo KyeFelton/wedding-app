@@ -17,7 +17,7 @@ import nepalMagnet from './assets/nepal-magnet.png'
 import londonMagnet from './assets/london-magnet.png'
 
 const modals = {
-  rsvp: { title: 'RSVP', description: 'Please RSVP by 2 June 2027.' },
+  rsvp: { title: 'RSVP', description: 'Please let us know if you will be attending by 2 June 2027.' },
   faq: { title: 'FAQ', body: <FAQ /> },
   story: { title: 'Our story', description: 'Katharine and Kye', body: <OurStory /> },
   venue: { title: 'Venue', body: <Venue /> },
@@ -79,12 +79,11 @@ export default function App() {
             setRsvpSent(false)
           }
         }}
-        title={current?.title ?? ''}
+        title={rsvpSent ? 'Thank you!' : current?.title ?? ''}
         description={rsvpSent ? undefined : current?.description}
-        hideHeader={rsvpSent}
       >
         {openId === 'rsvp'
-          ? <RSVPForm onSubmitted={() => setRsvpSent(true)} />
+          ? <RSVPForm onSubmitted={setRsvpSent} />
           : current?.body}
       </Modal>
     </main>

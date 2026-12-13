@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
-import { collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore'
+import { ChevronLeft, ChevronRight, LoaderCircle } from 'lucide-react'
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
 import { db } from '../firebase.js'
 import us from '../assets/us-polaroid.jpg'
 import slide2 from '../assets/slideshow/2.jpeg'
@@ -13,14 +13,21 @@ export function RSVPForm({ onSubmitted }) {
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
-  const [guestIds, setGuestIds] = useState([0])
-  const [nextGuestId, setNextGuestId] = useState(1)
 
   if (sent) {
     return (
       <div className="confirm">
-        <p className="confirm__big">Thank you!</p>
         <p>Your response has been recorded. If anything changes, please submit the form again.</p>
+        <button
+          type="button"
+          className="btn confirm__button"
+          onClick={() => {
+            setSent(false)
+            onSubmitted(false)
+          }}
+        >
+          RSVP for another
+        </button>
       </div>
     )
   }
@@ -34,91 +41,58 @@ export function RSVPForm({ onSubmitted }) {
 
         const form = e.currentTarget
         const formData = new FormData(form)
+        const name = formData.get('name').trim()
+        if (!name || name.length >= 100) {
+          setError('Please enter a name shorter than 100 characters.')
+          return
+        }
+
         const message = formData.get('message').trim()
-        const guests = guestIds.map((id, index) => ({
-          name: formData.get(`name-${id}`).trim(),
-          attending: formData.get(`attending-${id}`) === 'yes',
-          dietary: formData.get(`dietary-${id}`).trim(),
-          ...(index === 0 ? { message } : {}),
-        }))
-        if (guests.some(({ name }) => !name || name.length >= 100)) {
-          setError('Please enter a name shorter than 100 characters for each guest.')
-          return
-        }
-        if (guests.length > 500) {
-          setError('Please submit no more than 500 guests at a time.')
-          return
-        }
 
         setSending(true)
         setError('')
         try {
-          const batch = writeBatch(db)
-          guests.forEach((guest) => {
-            batch.set(doc(collection(db, 'rsvps')), {
-              ...guest,
-              createdAt: serverTimestamp(),
-            })
+          await addDoc(collection(db, 'rsvps'), {
+            name,
+            attending: formData.get('attending') === 'yes',
+            dietary: formData.get('dietary').trim(),
+            message,
+            createdAt: serverTimestamp(),
           })
-          await batch.commit()
           setSent(true)
-          onSubmitted()
+          onSubmitted(true)
         } catch (submitError) {
           console.error('Failed to submit RSVP:', submitError)
-          setError("We couldn't send your RSVP. Please check your connection and try again.")
+          setError("We couldn't send your RSVP. Please check your connection and try again. Contact us if the problem persists.")
         } finally {
           setSending(false)
         }
       }}
     >
-      {guestIds.map((id) => (
-        <div className="rsvp-guest" key={id}>
-          <label>
-            Full Name
-            <input name={`name-${id}`} autoComplete="name" maxLength={99} required />
-          </label>
-          <fieldset className="rsvp-attendance">
-            <legend>Attending?</legend>
-            <label className="radio">
-              <input type="radio" name={`attending-${id}`} value="yes" required /> Joyfully accept
-            </label>
-            <label className="radio">
-              <input type="radio" name={`attending-${id}`} value="no" /> Sadly decline
-            </label>
-          </fieldset>
-          <label>
-            Dietary requirements <span className="optional">(optional)</span>
-            <input name={`dietary-${id}`} maxLength={500} />
-          </label>
-          {guestIds.length > 1 && (
-            <button
-              type="button"
-              className="btn btn--remove"
-              onClick={() => setGuestIds((current) => current.filter((guestId) => guestId !== id))}
-            >
-              Remove guest
-            </button>
-          )}
-        </div>
-      ))}
-      <button
-        type="button"
-        className="btn btn--add"
-        onClick={() => {
-          setGuestIds((current) => [...current, nextGuestId])
-          setNextGuestId((current) => current + 1)
-        }}
-        disabled={sending}
-      >
-        Add another guest
-      </button>
+      <label>
+        Full Name
+        <input name="name" autoComplete="name" maxLength={99} required />
+      </label>
+      <fieldset className="rsvp-attendance">
+        <legend>Attending?</legend>
+        <label className="radio">
+          <input type="radio" name="attending" value="yes" required /> Joyfully accept
+        </label>
+        <label className="radio">
+          <input type="radio" name="attending" value="no" /> Sadly decline
+        </label>
+      </fieldset>
+      <label>
+        Dietary requirements <span className="optional">(optional)</span>
+        <input name="dietary" maxLength={500} />
+      </label>
       <label>
         Message for the couple <span className="optional">(optional)</span>
-        <textarea name="message" rows="3" maxLength={1000} />
+        <textarea name="message" placeholder="A message, song request, or anything else..." rows="3" maxLength={1000} />
       </label>
       {error && <p role="alert">{error}</p>}
-      <button type="submit" className="btn" disabled={sending}>
-        {sending ? 'Sending…' : guestIds.length > 1 ? 'Send RSVPs' : 'Send RSVP'}
+      <button type="submit" className="btn" disabled={sending} aria-label={sending ? 'Sending RSVP' : undefined}>
+        {sending ? <LoaderCircle className="btn__spinner" aria-hidden="true" /> : 'Send'}
       </button>
     </form>
   )

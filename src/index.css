@@ -439,7 +439,6 @@ button.magnet:focus-visible img {
 }
 .form fieldset { margin: 0 0 0.85rem; padding: 0; border: 0; }
 .form fieldset legend { margin-bottom: 0.4rem; padding: 0; }
-.form .rsvp-guest { margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
 .form .rsvp-attendance { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
 .form .rsvp-attendance legend { flex-basis: 100%; margin-bottom: 0.35rem; }
 .form .radio { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0; padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.55); font-weight: 400; font-size: 0.9rem; cursor: pointer; }
@@ -474,12 +473,11 @@ button.magnet:focus-visible img {
 .btn:hover { background: #ad3420; }
 .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .btn:disabled { opacity: 0.65; cursor: wait; }
-.btn--add { width: auto; margin: 0 0 0.75rem; padding: 0.5rem 1rem; border: 1px solid var(--line); background: transparent; color: var(--text-soft); font-size: 0.9rem; }
-.btn--add:hover { background: var(--cream); color: var(--text); }
-.btn--remove { margin: 0 0 0.75rem; padding: 0.5rem 1rem; background: var(--text-soft); font-size: 0.9rem; }
-.btn--remove:hover { background: var(--text); }
+.btn__spinner { width: 1.25rem; height: 1.25rem; vertical-align: middle; animation: btn-spinner 0.8s linear infinite; }
+@keyframes btn-spinner { to { transform: rotate(360deg); } }
 
 .confirm__big { margin-bottom: 0.5rem; font-family: var(--font); font-size: 1.8rem; color: var(--olive); }
+.confirm__button { margin-top: 1.25rem; }
 
 /* faq */
 .faq details { border-bottom: 1px solid var(--line); }
@@ -582,4 +580,5 @@ button.magnet:focus-visible img {
   .bubble { animation: none; }
   .magnet { transition: none; }
   button.magnet img { animation: none; }
+  .btn__spinner { animation: none; }
 }
