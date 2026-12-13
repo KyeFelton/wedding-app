@@ -6,6 +6,8 @@ import us from '../assets/us-polaroid.jpg'
 import slide2 from '../assets/slideshow/2.jpeg'
 import slide3 from '../assets/slideshow/3.jpeg'
 import slide4 from '../assets/slideshow/4.jpeg'
+import slide5 from '../assets/slideshow/5.jpeg'
+import slide6 from '../assets/slideshow/6.jpeg'
 import kiln from '../assets/kiln.jpg'
 import kilnSunset from '../assets/kiln-sunset.avif'
 
@@ -185,6 +187,8 @@ export function Venue() {
 
 const slides = [
   { src: us, alt: 'Katharine and Kye' },
+  { src: slide5, alt: 'Photo 5' },
+  { src: slide6, alt: 'Photo 6' },
   { src: slide2, alt: 'Photo 2' },
   { src: slide3, alt: 'Photo 3' },
   { src: slide4, alt: 'Photo 4' },
