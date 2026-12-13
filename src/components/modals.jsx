@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore'
+import { db } from '../firebase.js'
 import us from '../assets/us-polaroid.jpg'
 import slide2 from '../assets/slideshow/2.jpeg'
 import slide3 from '../assets/slideshow/3.jpeg'
@@ -7,14 +9,18 @@ import slide4 from '../assets/slideshow/4.jpeg'
 import kiln from '../assets/kiln.jpg'
 import kilnSunset from '../assets/kiln-sunset.avif'
 
-export function RSVPForm() {
+export function RSVPForm({ onSubmitted }) {
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [guestIds, setGuestIds] = useState([0])
+  const [nextGuestId, setNextGuestId] = useState(1)
 
   if (sent) {
     return (
       <div className="confirm">
         <p className="confirm__big">Thank you!</p>
-        <p>Your response has been recorded. If anything changes, just submit this form again with the same email.</p>
+        <p>Your response has been recorded. If anything changes, please submit the form again.</p>
       </div>
     )
   }
@@ -22,42 +28,97 @@ export function RSVPForm() {
   return (
     <form
       className="form"
-      onSubmit={(e) => {
-        e.preventDefault() // prototype only: no backend yet
-        setSent(true)
+      onSubmit={async (e) => {
+        e.preventDefault()
+        if (sending) return
+
+        const form = e.currentTarget
+        const formData = new FormData(form)
+        const message = formData.get('message').trim()
+        const guests = guestIds.map((id, index) => ({
+          name: formData.get(`name-${id}`).trim(),
+          attending: formData.get(`attending-${id}`) === 'yes',
+          dietary: formData.get(`dietary-${id}`).trim(),
+          ...(index === 0 ? { message } : {}),
+        }))
+        if (guests.some(({ name }) => !name || name.length >= 100)) {
+          setError('Please enter a name shorter than 100 characters for each guest.')
+          return
+        }
+        if (guests.length > 500) {
+          setError('Please submit no more than 500 guests at a time.')
+          return
+        }
+
+        setSending(true)
+        setError('')
+        try {
+          const batch = writeBatch(db)
+          guests.forEach((guest) => {
+            batch.set(doc(collection(db, 'rsvps')), {
+              ...guest,
+              createdAt: serverTimestamp(),
+            })
+          })
+          await batch.commit()
+          setSent(true)
+          onSubmitted()
+        } catch (submitError) {
+          console.error('Failed to submit RSVP:', submitError)
+          setError("We couldn't send your RSVP. Please check your connection and try again.")
+        } finally {
+          setSending(false)
+        }
       }}
     >
+      {guestIds.map((id) => (
+        <div className="rsvp-guest" key={id}>
+          <label>
+            Full Name
+            <input name={`name-${id}`} autoComplete="name" maxLength={99} required />
+          </label>
+          <fieldset className="rsvp-attendance">
+            <legend>Attending?</legend>
+            <label className="radio">
+              <input type="radio" name={`attending-${id}`} value="yes" required /> Joyfully accept
+            </label>
+            <label className="radio">
+              <input type="radio" name={`attending-${id}`} value="no" /> Sadly decline
+            </label>
+          </fieldset>
+          <label>
+            Dietary requirements <span className="optional">(optional)</span>
+            <input name={`dietary-${id}`} maxLength={500} />
+          </label>
+          {guestIds.length > 1 && (
+            <button
+              type="button"
+              className="btn btn--remove"
+              onClick={() => setGuestIds((current) => current.filter((guestId) => guestId !== id))}
+            >
+              Remove guest
+            </button>
+          )}
+        </div>
+      ))}
+      <button
+        type="button"
+        className="btn btn--add"
+        onClick={() => {
+          setGuestIds((current) => [...current, nextGuestId])
+          setNextGuestId((current) => current + 1)
+        }}
+        disabled={sending}
+      >
+        Add another guest
+      </button>
       <label>
-        Name
-        <input name="name" autoComplete="name" required />
+        Message for the couple <span className="optional">(optional)</span>
+        <textarea name="message" rows="3" maxLength={1000} />
       </label>
-      <fieldset>
-        <legend>Will you be there?</legend>
-        <label className="radio">
-          <input type="radio" name="attending" value="yes" required /> Joyfully accept
-        </label>
-        <label className="radio">
-          <input type="radio" name="attending" value="no" /> Sadly decline
-        </label>
-      </fieldset>
-      <label>
-        Email
-        <input type="email" name="email" autoComplete="email" required />
-      </label>
-      <label>
-        Dietary requirements <span className="optional">(optional)</span>
-        <input name="dietary" />
-      </label>
-      <label>
-        Song request <span className="optional">(optional)</span>
-        <input name="song" />
-      </label>
-      <label>
-        Message <span className="optional">(optional)</span>
-        <textarea name="message" rows="3" />
-      </label>
-      <button type="submit" className="btn">
-        Send RSVP
+      {error && <p role="alert">{error}</p>}
+      <button type="submit" className="btn" disabled={sending}>
+        {sending ? 'Sending…' : guestIds.length > 1 ? 'Send RSVPs' : 'Send RSVP'}
       </button>
     </form>
   )
@@ -69,6 +130,10 @@ export function FAQ() {
       <details>
         <summary>Will there be a ceremony?</summary>
         <p>This will be a reception-only celebration. We plan to sign our marriage certificate at an NSW Registry earlier in the day, with immediate family only.</p>
+      </details>
+      <details>
+        <summary>When do I need to RSVP?</summary>
+        <p>Please RSVP by 2 June 2027.</p>
       </details>
       <details>
         <summary>Dress code</summary>
@@ -96,7 +161,7 @@ export function FAQ() {
       </details>
       <details>
         <summary>Additional questions?</summary>
-        <p>Feel free to reach out to either of us if you have any more questions. You can also leave a note in the RSVP form.</p>
+        <p>Feel free to reach out to either of us if you have any more questions. You can also leave us a note in the RSVP form.</p>
       </details>
     </div>
   )

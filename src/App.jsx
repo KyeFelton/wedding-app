@@ -17,7 +17,7 @@ import nepalMagnet from './assets/nepal-magnet.png'
 import londonMagnet from './assets/london-magnet.png'
 
 const modals = {
-  rsvp: { title: 'RSVP', description: 'Each guest replies individually. Please respond by 2 April 2027.', body: <RSVPForm /> },
+  rsvp: { title: 'RSVP', description: 'Please RSVP by 2 June 2027.' },
   faq: { title: 'FAQ', body: <FAQ /> },
   story: { title: 'Our story', description: 'Katharine and Kye', body: <OurStory /> },
   venue: { title: 'Venue', body: <Venue /> },
@@ -26,6 +26,7 @@ const modals = {
 
 export default function App() {
   const [openId, setOpenId] = useState(null)
+  const [rsvpSent, setRsvpSent] = useState(false)
   const current = openId && modals[openId]
 
   // Lola's "Meow" bubble shows for a few seconds; clicking again restarts the timer.
@@ -49,7 +50,10 @@ export default function App() {
           <div className="plate__note">
             <Paper />
           </div>
-          <Magnet src={pandaMagnet} label="RSVP" x={655} y={885} size={150} rotate={-6} animation="grow" onClick={() => setOpenId('rsvp')} />
+          <Magnet src={pandaMagnet} label="RSVP" x={655} y={885} size={150} rotate={-6} animation="grow" onClick={() => {
+            setRsvpSent(false)
+            setOpenId('rsvp')
+          }} />
 
           {/* Everything else is scattered around the note (x / y in photo pixels, 1024 wide) */}
           <Polaroid src={us} alt="Katharine and Kye" caption={<HandHeart />} x={165} y={185} rotate={-5} label="Our story" className="polaroid--glow" onClick={() => setOpenId('story')} />
@@ -69,11 +73,19 @@ export default function App() {
 
       <Modal
         open={!!current}
-        onOpenChange={(o) => !o && setOpenId(null)}
+        onOpenChange={(o) => {
+          if (!o) {
+            setOpenId(null)
+            setRsvpSent(false)
+          }
+        }}
         title={current?.title ?? ''}
-        description={current?.description}
+        description={rsvpSent ? undefined : current?.description}
+        hideHeader={rsvpSent}
       >
-        {current?.body}
+        {openId === 'rsvp'
+          ? <RSVPForm onSubmitted={() => setRsvpSent(true)} />
+          : current?.body}
       </Modal>
     </main>
   )
