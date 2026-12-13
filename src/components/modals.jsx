@@ -5,6 +5,7 @@ import slide2 from '../assets/slideshow/2.jpeg'
 import slide3 from '../assets/slideshow/3.jpeg'
 import slide4 from '../assets/slideshow/4.jpeg'
 import kiln from '../assets/kiln.jpg'
+import kilnSunset from '../assets/kiln-sunset.avif'
 
 export function RSVPForm() {
   const [sent, setSent] = useState(false)
@@ -67,11 +68,11 @@ export function FAQ() {
     <div className="faq">
       <details>
         <summary>Will there be a ceremony?</summary>
-        <p>The event will our reception only. We plan on a simple ceremony to sign our marriage certificate at a NSW Registry earlier in the day. Only immediate family will be attending.</p>
+        <p>This will be a reception-only celebration. We plan to sign our marriage certificate at an NSW Registry earlier in the day, with immediate family only.</p>
       </details>
       <details>
         <summary>Dress code</summary>
-        <p>Preferably formal attire.</p>
+        <p>Formal attire is requested.</p>
       </details>
       <details>
         <summary>Where to stay?</summary>
@@ -104,8 +105,15 @@ export function FAQ() {
 export function Event() {
   return (
     <div>
-      <p>Kiln opens its doors at 6pm. Please aim to get to there <strong>before 6.15pm</strong> to ensure everything runs smoothly. If you wish to arrive earlier, the <a href="https://acehotel.com/sydney/eat-drink/the-lobby/">Lobby Bar</a> on the ground floor is open - feel free to grab a drink.</p>
-      <p>The wedding will be reception only. We plan to sign our marriage certificate at a NSW Registry earlier in the day. Only immediate family will be attending.</p>
+      <h3>Saturday, 2 October 2027</h3>
+      <div className="modal__image">
+        <img src={kilnSunset} alt="Kiln rooftop restaurant at sunset" />
+      </div>
+      <p><strong>Reception: 6pm–11pm</strong></p>
+      <p>This will be a reception-only celebration. We plan to sign our marriage certificate at an NSW Registry earlier in the day, with immediate family only.</p>
+      <p>Please arrive at 6pm, ready to settle in and celebrate. If you arrive early, the <a href="https://acehotel.com/sydney/eat-drink/the-lobby/">Lobby Bar</a> on the ground floor is open. Feel free to grab a drink while you wait.</p>
+      <p>We will enjoy a four-course set menu, with beverages provided throughout the evening.</p>
+      <p>Photos are very welcome. Capture the evening however you like. We would love it if you to share our celebration.</p>
     </div>
   )
 }
