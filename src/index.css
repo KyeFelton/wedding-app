@@ -11,8 +11,8 @@
   --cream: #f1e9d4;
   --fridge: #faf7ee;
   --paper: #fffdf6;
-  --text: #311c1c;
-  --text-soft: #795353;
+  --text: #260e0e;
+  --text-soft: #593333;
   --accent: #c8402a;
   --accent-2: #d4a62a;
   --teal: #2c6370;
@@ -20,10 +20,10 @@
   --earth: #8a5a2b;
   --line: rgba(22, 52, 61, 0.16);
 
-  --font: 'Open Sans', system-ui, sans-serif;
-  --font-invite: 'GFS Artemisia', Georgia, serif;
+  --font: Georgia, serif;
+  --font-invite: Georgia, serif;
   --font-hand: 'Caveat', cursive;
-  --ink: #EB5050; /* invite text colour */
+  --ink: #CB3030; /* invite text colour */
 
   color-scheme: light;
 }
@@ -515,6 +515,41 @@ button.magnet--translate-x img { animation-name: magnet-translate-x; animation-d
 }
 .form fieldset { margin: 0 0 0.85rem; padding: 0; border: 0; }
 .form fieldset legend { margin-bottom: 0.4rem; padding: 0; }
+.form .rsvp-guest { margin: 0; min-width: 0; }
+.rsvp-guest + .rsvp-guest { border-top: 1px solid var(--line); padding-top: 0.5rem; }
+.form .rsvp-guest > legend {
+  float: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 1.15rem;
+}
+.rsvp-guest > label { clear: both; }
+.rsvp-add,
+.rsvp-remove {
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--teal);
+  font: 600 0.95rem var(--font);
+  cursor: pointer;
+}
+.rsvp-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+.rsvp-add:hover { background: var(--cream); }
+.rsvp-remove { font-size: 0.85rem; color: var(--text-soft); text-decoration: underline; }
+.rsvp-remove:hover { color: var(--accent); }
+.rsvp-add:disabled, .rsvp-remove:disabled { opacity: 0.65; cursor: default; }
 .form .radio { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem; font-weight: 400; font-size: 1rem; }
 .form .radio input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--accent); }
 .form input:not([type='radio']),
