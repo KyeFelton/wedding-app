@@ -11,7 +11,7 @@
   --cream: #f1e9d4;
   --fridge: #faf7ee;
   --paper: #fffdf6;
-  --text: #482929;
+  --text: #311c1c;
   --text-soft: #795353;
   --accent: #c8402a;
   --accent-2: #d4a62a;
@@ -150,15 +150,35 @@ ol { padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   gap: calc(1.9 * var(--rem));
-  font-family: var(--font-invite);
-  font-weight: 400;
-  font-size: calc(0.65 * var(--rem));
-  line-height: 1.2;
-  letter-spacing: 0.3em;
   text-align: center;
   text-transform: uppercase;
+}
+.paper,
+.magnet__label,
+.polaroid--lola .bubble,
+.invite-hint__bubble {
+  font-family: var(--font-invite);
+  font-weight: 400;
+}
+.polaroid--lola .bubble,
+.invite-hint__bubble {
+  font-size: max(11px, 0.82 * var(--m) * var(--fit, 1));
+  line-height: 1.18;
+  letter-spacing: 0.1em;
+}
+.paper,
+.magnet__label {
+  letter-spacing: 0.3em;
+  font-size: calc(0.65 * var(--rem));
+  line-height: 1.2;
   color: var(--ink);
 }
+
+.magnet__label {
+  color: var(--text);
+}
+
+
 .paper > * {
   margin: 0;
   font: inherit;
@@ -240,7 +260,6 @@ ol { padding: 0; list-style: none; }
   border-radius: 0.95em;
   filter: drop-shadow(0 2px 3px rgba(50, 35, 15, 0.25));
   color: var(--text);
-  font: 400 max(11px, 0.82 * var(--m) * var(--fit, 1))/1.18 var(--font);
   text-align: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
@@ -360,7 +379,6 @@ ol { padding: 0; list-style: none; }
   background: rgba(255, 253, 246, 0.92);
   border-radius: 2px;
   box-shadow: 0 2px 3px rgba(30, 20, 10, 0.25);
-  font: 400 calc(1.05 * var(--m))/1.2 var(--font-invite);
   white-space: nowrap;
   rotate: -1.5deg;
 }

@@ -52,28 +52,33 @@
   animation: hint-peek 560ms ease-out both;
 }
 .invite-hint__bubble {
+  /* Anchor the tail tip between Lola's ears as the text resizes. */
+  --tail: calc(42 * var(--k));
+  --tail-x: 45%;
   position: absolute;
-  right: 6%;
-  top: 6%;
+  left: 42%;
+  top: 55%;
+  translate: calc(-1 * var(--tail-x)) calc(-100% - var(--tail));
+  width: max-content;
   color: var(--text);
   background: white;
-  padding: .35em .62em .45em;
+  padding: .6em 1.2em .8em;
   border-radius: 46% 50% 44% 48%;
-  font: 700 calc(45 * var(--k))/1.05 var(--font-hand);
   rotate: 5deg;
   filter: drop-shadow(0 4px 5px #38231933);
-  transform-origin: 35% bottom;
+  transform-origin: var(--tail-x) calc(100% + var(--tail));
   animation: hint-pop 350ms 270ms backwards;
 }
 .invite-hint__bubble::after {
   content: '';
   position: absolute;
-  bottom: -13%;
-  left: 30%;
-  width: 14%;
-  height: 21%;
+  bottom: calc(-1 * var(--tail));
+  left: var(--tail-x);
+  translate: -50% 0;
+  width: calc(42 * var(--k));
+  height: calc(var(--tail) + 10 * var(--k));
   background: white;
-  clip-path: polygon(20% 0, 100% 0, 0 100%);
+  clip-path: polygon(0 0, 78% 0, 50% 100%);
 }
 .plate[data-hint] .magnet--translate-x { animation-delay: 180ms; }
 .plate[data-hint] .magnet--grow { animation-delay: 360ms; }
