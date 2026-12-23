@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Magnet from './components/Magnet.jsx'
 import Polaroid from './components/Polaroid.jsx'
 import Paper from './components/Paper.jsx'
+import InviteHint from './components/InviteHint.jsx'
 import HandHeart from './components/HandHeart.jsx'
 import Modal from './components/Modal.jsx'
 import { FAQ, Venue, Event, RSVPForm, OurStory } from './components/modals.jsx'
@@ -29,6 +30,14 @@ export default function App() {
   const [rsvpSent, setRsvpSent] = useState(false)
   const current = openId && modals[openId]
 
+  // A fresh key restarts Lola's animation and timeout on repeat clicks.
+  const [hintId, setHintId] = useState(null)
+  useEffect(() => {
+    if (hintId === null) return
+    const timer = setTimeout(() => setHintId(null), 4200)
+    return () => clearTimeout(timer)
+  }, [hintId])
+
   // Lola's "Meow" bubble shows for a few seconds; clicking again restarts the timer.
   const [meow, setMeow] = useState(false)
   const meowTimer = useRef(null)
@@ -42,14 +51,27 @@ export default function App() {
   return (
     <main className="wall">
       <div className="stage">
-        <div className="plate">
+        <div className="plate" data-hint={hintId} onClick={() => setHintId(null)}>
           <span className="plate__bg plate__bg--head" aria-hidden="true" />
           <span className="plate__bg plate__bg--tail" aria-hidden="true" />
 
           {/* Handwriting on the blank note that is part of the door photo */}
           <div className="plate__note">
             <Paper />
+            <button
+              className="invite-hit"
+              type="button"
+              aria-label="Show how to use the fridge magnets"
+              onClick={(event) => {
+                event.stopPropagation()
+                setHintId(id => (id ?? 0) + 1)
+              }}
+            />
           </div>
+          <div className="sr-only" role="status">
+            {hintId && 'Choose a magnet for Venue, Event details, RSVP or FAQ.'}
+          </div>
+          {hintId && <InviteHint key={hintId} />}
           <Magnet src={pandaMagnet} label="RSVP" x={655} y={885} size={150} rotate={-6} animation="grow" onClick={() => {
             setRsvpSent(false)
             setOpenId('rsvp')

@@ -1,0 +1,99 @@
+/* The printed area is smaller than the paper in the door photo. */
+.invite-hit {
+  position: absolute;
+  inset: calc(-30 * var(--k)) calc(-33 * var(--k));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.invite-hit:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.invite-hint {
+  position: absolute;
+  left: calc(502 * var(--k));
+  top: calc(706 * var(--k));
+  translate: -50% -50%;
+  width: calc(360 * var(--k));
+  height: calc(380 * var(--k));
+  z-index: 4;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+  animation: hint-fade 4.2s ease both;
+}
+@keyframes hint-fade {
+  0%, 100% { opacity: 0; }
+  5%, 92% { opacity: 1; }
+}
+.plate[data-hint] button.magnet {
+  z-index: 5;
+  animation: hint-hop 2.1s ease-in-out infinite;
+}
+.plate[data-hint] button.magnet img,
+.plate[data-hint] .polaroid--glow {
+  animation-play-state: paused;
+}
+.plate[data-hint] .paper { opacity: 0; }
+.paper { transition: opacity 180ms ease; }
+
+.invite-hint__sticker {
+  position: absolute;
+  width: 68%;
+  bottom: -4%;
+  left: 8%;
+  rotate: -9deg;
+  filter: drop-shadow(0 4px 4px #38231955);
+  transform-origin: center bottom;
+  animation: hint-peek 560ms ease-out both;
+}
+.invite-hint__bubble {
+  position: absolute;
+  right: 6%;
+  top: 6%;
+  color: var(--text);
+  background: white;
+  padding: .35em .62em .45em;
+  border-radius: 46% 50% 44% 48%;
+  font: 700 calc(45 * var(--k))/1.05 var(--font-hand);
+  rotate: 5deg;
+  filter: drop-shadow(0 4px 5px #38231933);
+  transform-origin: 35% bottom;
+  animation: hint-pop 350ms 270ms backwards;
+}
+.invite-hint__bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -13%;
+  left: 30%;
+  width: 14%;
+  height: 21%;
+  background: white;
+  clip-path: polygon(20% 0, 100% 0, 0 100%);
+}
+.plate[data-hint] .magnet--translate-x { animation-delay: 180ms; }
+.plate[data-hint] .magnet--grow { animation-delay: 360ms; }
+.plate[data-hint] .magnet--translate-y { animation-delay: 540ms; }
+@keyframes hint-pop {
+  0% { scale: .5; opacity: 0; }
+  70% { scale: 1.08; }
+}
+@keyframes hint-peek {
+  0% { opacity: 0; translate: 0 45%; rotate: 12deg; }
+  65% { translate: 0 -4%; rotate: -14deg; }
+}
+@keyframes hint-hop {
+  12% { translate: 0 calc(-18 * var(--k)); rotate: -5deg; }
+  24% { translate: 0 0; rotate: 3deg; }
+  33% { rotate: 0deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate[data-hint] button.magnet,
+  .invite-hint, .invite-hint * { animation: none !important; }
+  .paper { transition: none; }
+}
