@@ -1,11 +1,18 @@
+@font-face {
+  font-family: 'GFS Artemisia';
+  src: url('/fonts/gfs-artemisia/GFSArtemisia.otf') format('opentype');
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* ---------- Tokens (from image.png, light theme) ---------- */
 :root {
   --wall: #e6d7c1; /* plaster wall behind the fridge (see background-wall.jpg) */
   --cream: #f1e9d4;
   --fridge: #faf7ee;
   --paper: #fffdf6;
-  --text: #16343d;
-  --text-soft: #4a6169;
+  --text: #482929;
+  --text-soft: #795353;
   --accent: #c8402a;
   --accent-2: #d4a62a;
   --teal: #2c6370;
@@ -15,7 +22,7 @@
 
   --font: 'Open Sans', system-ui, sans-serif;
   --font-hand: 'Caveat', cursive;
-  --ink: #004e7a; /* invite text colour */
+  --ink: #EB5050; /* invite text colour */
 
   color-scheme: light;
 }
@@ -105,13 +112,12 @@ ol { padding: 0; list-style: none; }
   opacity: 0.3;
 }
 
-/* the blank note in the photo: corners ~ (295,474) (733,490) (715,948) (280,935), tilted ~ +2.1deg.
-   The box is the writable area: inside the paper's margins and below the pin (~520,490). */
+/* Centre the invite on the photographed note at (506, 712), matching its tilt. */
 .plate__note {
   position: absolute;
   z-index: 1;
   left: calc(var(--k) * 321);
-  top: calc(var(--k) * 530); /* starts below the pin */
+  top: calc(var(--k) * 512);
   width: calc(var(--k) * 370);
   height: calc(var(--k) * 400);
   rotate: 2.1deg;
@@ -135,8 +141,7 @@ ol { padding: 0; list-style: none; }
   white-space: nowrap;
 }
 
-/* ---------- The invite (printed on the note) ----------
-   Matches the printed save-the-date: centred caps, wide tracking, Open Sans Regular. */
+/* ---------- The invite (printed on the note) ---------- */
 .paper {
   height: 100%;
   display: flex;
@@ -144,16 +149,17 @@ ol { padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   gap: calc(1.9 * var(--rem));
-  font-family: var(--font);
+  font-family: 'GFS Artemisia', Georgia, serif;
   font-weight: 400;
-  font-size: calc(0.88 * var(--rem));
+  font-size: calc(0.6 * var(--rem));
   line-height: 1.2;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.3em;
   text-align: center;
   text-transform: uppercase;
   color: var(--ink);
 }
 .paper > * {
+  margin: 0;
   font: inherit;
   letter-spacing: inherit;
 }

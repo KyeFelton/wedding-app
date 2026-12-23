@@ -1,5 +1,4 @@
-// The invite, printed on the note on the fridge. Mirrors the printed save-the-date
-// design: centred caps, Open Sans Regular, #004E7A.
+// The invite printed on the fridge note.
 export default function Paper() {
   return (
     <article className="paper">
