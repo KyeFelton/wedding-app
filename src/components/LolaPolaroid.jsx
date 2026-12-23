@@ -73,12 +73,14 @@ export default function LolaPolaroid({ x, y, rotate }) {
   const [bubble, setBubble] = useState(null)
   const photo = photos[index]
 
-  // Keep one photo ready without downloading the whole album on page load.
+  // The visible image loads the first photo. Fetch the rest behind the page content.
   useEffect(() => {
-    const next = new Image()
-    next.fetchPriority = 'low'
-    next.src = photos[(index + 1) % photos.length].src
-  }, [index])
+    for (const { src } of photos.slice(1)) {
+      const image = new Image()
+      image.fetchPriority = 'low'
+      image.src = src
+    }
+  }, [])
 
   useEffect(() => {
     if (!bubble) return

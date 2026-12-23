@@ -194,6 +194,13 @@ const slides = [
   { src: slide4, alt: 'Photo 4' },
 ]
 
+// The fridge already displays the couple's Polaroid.
+export const modalPhotoSources = [
+  ...slides.map(slide => slide.src).filter(src => src && src !== us),
+  kiln,
+  kilnSunset,
+]
+
 const timeline = [
   ['Feb 2020', 'How we met', 'INFO3333. Our tutor, Leonard, moved Kye from one group of five to another group of five. Luckily, Katharine was in his new group.'],
   ['Jun 2020', 'Our first date', 'We had dinner at a Malaysian restaurant in Chatswood. Kye ordered a laksa and wore a white t-shirt. Katharine ordered a fried dish that was too spicy for her.'],

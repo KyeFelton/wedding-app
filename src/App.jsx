@@ -6,15 +6,13 @@ import Paper from './components/Paper.jsx'
 import InviteHint from './components/InviteHint.jsx'
 import HandHeart from './components/HandHeart.jsx'
 import Modal from './components/Modal.jsx'
-import { FAQ, Venue, Event, RSVPForm, OurStory } from './components/modals.jsx'
+import { FAQ, Venue, Event, RSVPForm, OurStory, modalPhotoSources } from './components/modals.jsx'
 import us from './assets/us-polaroid.jpg'
 import pandaMagnet from './assets/panda-magnet.png'
 import sydneyMagnet from './assets/sydney-magnet.png'
 import mushroomMagnet from './assets/mushroom-magnet.png'
 import catMagnet from './assets/cat-magnet.png'
 import sabahMagnet from './assets/sabah-magnet.png'
-import carcassonneMagnet from './assets/carcassonne-magnet.png'
-import nepalMagnet from './assets/nepal-magnet.png'
 import londonMagnet from './assets/london-magnet.png'
 
 const modals = {
@@ -29,6 +27,14 @@ export default function App() {
   const [openId, setOpenId] = useState(null)
   const [rsvpSent, setRsvpSent] = useState(false)
   const current = openId && modals[openId]
+
+  useEffect(() => {
+    for (const src of modalPhotoSources) {
+      const image = new Image()
+      image.fetchPriority = 'low'
+      image.src = src
+    }
+  }, [])
 
   // A fresh key restarts Lola's animation and timeout on repeat clicks.
   const [hintId, setHintId] = useState(null)

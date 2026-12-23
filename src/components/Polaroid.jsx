@@ -53,7 +53,7 @@ export default function Polaroid({ src, alt, objectPosition, onLoad, caption, ro
     >
       <img src={pin} className="pin" alt="" />
       <div className="polaroid__photo">
-        <img key={src} src={src} alt={alt} width="400" height="400" style={{ objectPosition }} onLoad={onLoad} />
+        <img src={src} alt={alt} width="400" height="400" style={{ objectPosition }} onLoad={onLoad} />
         {bubble !== undefined && (
           <span className="polaroid__bubble-slot" role="status">
             {bubble && <SpeechBubble {...(typeof bubble === 'string' ? { text: bubble } : bubble)} />}
