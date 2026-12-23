@@ -21,6 +21,7 @@
   --line: rgba(22, 52, 61, 0.16);
 
   --font: 'Open Sans', system-ui, sans-serif;
+  --font-invite: 'GFS Artemisia', Georgia, serif;
   --font-hand: 'Caveat', cursive;
   --ink: #EB5050; /* invite text colour */
 
@@ -149,7 +150,7 @@ ol { padding: 0; list-style: none; }
   align-items: center;
   justify-content: center;
   gap: calc(1.9 * var(--rem));
-  font-family: 'GFS Artemisia', Georgia, serif;
+  font-family: var(--font-invite);
   font-weight: 400;
   font-size: calc(0.65 * var(--rem));
   line-height: 1.2;
@@ -328,7 +329,7 @@ ol { padding: 0; list-style: none; }
 }
 
 /* ---------- Magnets ----------
-   Photos of our real fridge magnets (transparent PNGs). The handwritten label sits on a
+   Photos of our real fridge magnets (transparent PNGs). The label sits on a
    strip of paper so it stays readable against the steel. */
 .magnet {
   --r: 0deg;
@@ -359,7 +360,7 @@ ol { padding: 0; list-style: none; }
   background: rgba(255, 253, 246, 0.92);
   border-radius: 2px;
   box-shadow: 0 2px 3px rgba(30, 20, 10, 0.25);
-  font: 400 calc(1.05 * var(--m))/1.2 var(--font);
+  font: 400 calc(1.05 * var(--m))/1.2 var(--font-invite);
   white-space: nowrap;
   rotate: -1.5deg;
 }
