@@ -30,11 +30,11 @@
   0%, 100% { opacity: 0; }
   5%, 92% { opacity: 1; }
 }
-.plate[data-hint] button.magnet {
+.plate[data-hint] .magnet--idle {
   z-index: 5;
   animation: hint-hop 2.1s ease-in-out infinite;
 }
-.plate[data-hint] button.magnet img,
+.plate[data-hint] .magnet--idle img,
 .plate[data-hint] .polaroid--glow {
   animation-play-state: paused;
 }
@@ -93,7 +93,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .plate[data-hint] button.magnet,
+  .plate[data-hint] .magnet--idle,
   .invite-hint, .invite-hint * { animation: none !important; }
   .paper { transition: none; }
 }

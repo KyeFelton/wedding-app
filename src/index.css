@@ -368,11 +368,8 @@ ol { padding: 0; list-style: none; }
 }
 .magnet:hover { transform: rotate(var(--r)) translateY(-3px) scale(1.06); }
 
-/* Clickable magnets each have their own attention-grabbing animation: one grows, one jerks
-   side to side, one glows. They share a 4s cycle and start together, so they stay in sync.
-   Grow rests for part of each cycle; the jerk and glow magnets run continuously.
-   The static magnet is a <div>, so it's excluded. */
-button.magnet img {
+/* Only the menu magnets loop and pause on hover or focus. */
+.magnet--idle img {
   animation-duration: 4s;
   animation-iteration-count: infinite;
 }
@@ -380,9 +377,29 @@ button.magnet--grow img { animation-name: magnet-grow; animation-timing-function
 button.magnet--jerk img { animation-name: magnet-jerk; animation-timing-function: steps(1, end); } /* hard jumps, not smooth */
 button.magnet--translate-y img { animation-name: magnet-translate-y; animation-duration: 2s; animation-timing-function: ease-in-out; }
 button.magnet--translate-x img { animation-name: magnet-translate-x; animation-duration: 2s; animation-timing-function: ease-in-out; }
-button.magnet:hover img,
-button.magnet:focus-visible img {
+.magnet--idle:hover img,
+.magnet--idle:focus-visible img {
   animation-play-state: paused;
+}
+
+.magnet[data-playing="shake"] img { animation: magnet-shake 540ms ease-in-out; }
+.magnet[data-playing="spin"] img { animation: magnet-spin 900ms cubic-bezier(.3, 0, .2, 1); }
+
+@keyframes magnet-shake {
+  12%, 36% { transform: translateX(-6%) rotate(-9deg); }
+  24%, 48% { transform: translateX(6%) rotate(9deg); }
+  61% { transform: translateX(-4%) rotate(-6deg); }
+  74% { transform: translateX(3%) rotate(4deg); }
+  87% { transform: translateX(-1%) rotate(-2deg); }
+}
+
+@keyframes magnet-spin {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(3turn); }
+}
+
+@keyframes magnet-flash {
+  50% { opacity: .65; }
 }
 
 @keyframes magnet-grow {
@@ -618,5 +635,6 @@ button.magnet:focus-visible img {
   .bubble { animation: none; }
   .magnet { transition: none; }
   button.magnet img { animation: none; }
+  .magnet[data-playing] img { animation: magnet-flash 200ms ease; }
   .btn__spinner { animation: none; }
 }

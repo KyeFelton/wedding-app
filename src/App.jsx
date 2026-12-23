@@ -73,10 +73,9 @@ export default function App() {
 
           <Magnet src={sydneyMagnet} label="Venue" x={640} y={235} rotate={-7} animation="jerk" onClick={() => setOpenId('venue')} />
           <Magnet src={mushroomMagnet} label="FAQ" x={140} y={640} size={140} rotate={-5} animation="translate-y" onClick={() => setOpenId('faq')} />
-          {/* Decorative only: no onClick, so it's static and not clickable */}
-          <Magnet src={catMagnet} x={305} y={1320} rotate={5} size={200} />
+          <Magnet src={catMagnet} x={305} y={1320} rotate={5} size={200} clickAnimation="shake" ariaLabel="Shake the cat in a basket" />
           <Magnet src={londonMagnet} label="Event details" x={700} y={490} rotate={1} animation="translate-x" onClick={() => setOpenId('event')} className="magnet--event-details" />
-          <Magnet src={sabahMagnet} x={221} y={1000} rotate={10} size={200} />
+          <Magnet src={sabahMagnet} x={221} y={1000} rotate={10} size={200} clickAnimation="spin" ariaLabel="Spin the I Love Sabah magnet" />
           {/* <Magnet src={carcassonneMagnet} x={772} y={590} rotate={8} /> */}
           {/* <Magnet src={nepalMagnet} x={172} y={1090} rotate={10} /> */}
           <span className="plate__grain" aria-hidden="true" />

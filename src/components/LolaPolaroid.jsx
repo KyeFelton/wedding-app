@@ -6,14 +6,14 @@ import Polaroid from './Polaroid.jsx'
 // in degrees around the tip. Omit bubble for a silent photo.
 const photoDetails = {
   'lola-1.jpeg': { alt: 'Lola wearing a red bandana' },
-  'lola-2.jpeg': {
-    alt: 'Lola calling for food by her bowl',
-    bubble: { text: 'Give me food!', x: 46, y: 32, side: 'right', rotate: -10 },
-  },
-  'lola-3.jpeg': { alt: 'Lola lying upside down with her tongue out' },
   'lola-4.jpeg': {
     alt: 'Lola sitting with one back leg in the air',
     bubble: { text: 'Strike a pose', x: 55, y: 48, side: 'left', rotate: -6 },
+  },
+  'lola-3.jpeg': { alt: 'Lola lying upside down with her tongue out' },
+  'lola-2.jpeg': {
+    alt: 'Lola calling for food by her bowl',
+    bubble: { text: 'Give me food!', x: 46, y: 32, side: 'right', rotate: -10 },
   },
   'lola-5.jpeg': { alt: 'Lola peeking out of her carrier' },
   'lola-6.jpeg': { alt: 'Lola sunbathing in her window hammock' },
@@ -54,7 +54,10 @@ const photoDetails = {
     alt: 'Lola asleep with her tongue out',
     bubble: { text: 'Zzz…', x: 59, y: 54, side: 'left', rotate: 8 },
   },
-  'lola-23.jpeg': { alt: 'Lola peering out from under her strawberry hat' },
+  'lola-23.jpeg': {
+    alt: 'Lola peering out from under her strawberry hat',
+    bubble: { text: 'Why do I have to wear this?', x: 51, y: 73, side: 'below', rotate: -5 },
+  },
 }
 
 const images = import.meta.glob('../assets/slideshow/lola-slideshow/lola-*.jpeg', {

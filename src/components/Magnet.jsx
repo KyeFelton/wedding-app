@@ -1,13 +1,16 @@
-// A clickable magnet is a real <button> so it's keyboard accessible, and it gently animates
-// to invite a click. Without an onClick it's a purely decorative, static magnet (a <div>).
-// The artwork is decorative; the handwritten label is the button's accessible name.
-// x / y / size are in pixels of the 1024px-wide door photo.
-// `animation` picks the attention-grabbing effect: 'grow' | 'jerk' | 'glow' (all share one cycle, so they stay in sync).
-export default function Magnet({ src, label, x, y, size = 150, rotate = 0, animation, onClick, className = '' }) {
-  const style = { '--r': `${rotate}deg`, '--x': x, '--y': y, '--s': size }
-  const img = <img src={src} alt="" width="320" height="320" draggable="false" />
+import { useState } from 'react'
 
-  if (!onClick) {
+// x / y / size are in pixels of the 1024px-wide door photo.
+// Menu magnets loop an idle animation. A clickAnimation plays once per activation.
+export default function Magnet({ src, label, ariaLabel, x, y, size = 150, rotate = 0, animation, clickAnimation, onClick, className = '' }) {
+  const [playing, setPlaying] = useState(false)
+  const style = { '--r': `${rotate}deg`, '--x': x, '--y': y, '--s': size }
+  const img = (
+    <img src={src} alt="" width="320" height="320" draggable="false"
+      onAnimationEnd={clickAnimation ? () => setPlaying(false) : undefined} />
+  )
+
+  if (!onClick && !clickAnimation) {
     return (
       <div className={`magnet magnet--static ${className}`} style={style} aria-hidden="true">
         {img}
@@ -16,9 +19,16 @@ export default function Magnet({ src, label, x, y, size = 150, rotate = 0, anima
   }
 
   return (
-    <button type="button" className={`magnet ${animation ? `magnet--${animation}` : ''} ${className}`} style={style} onClick={onClick}>
+    <button
+      type="button"
+      className={`magnet ${animation ? `magnet--idle magnet--${animation}` : ''} ${className}`}
+      style={style}
+      aria-label={ariaLabel}
+      data-playing={playing ? clickAnimation : undefined}
+      onClick={clickAnimation ? () => setPlaying(true) : onClick}
+    >
       {img}
-      <span className="magnet__label">{label}</span>
+      {label && <span className="magnet__label">{label}</span>}
     </button>
   )
 }
