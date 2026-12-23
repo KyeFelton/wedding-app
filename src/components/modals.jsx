@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { ChevronLeft, ChevronRight, LoaderCircle } from 'lucide-react'
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore'
+import { ChevronLeft, ChevronRight, LoaderCircle, Plus } from 'lucide-react'
+import { collection, doc, serverTimestamp, writeBatch } from 'firebase/firestore'
 import { db } from '../firebase.js'
 import us from '../assets/us-polaroid.jpg'
 import slide2 from '../assets/slideshow/2.jpeg'
@@ -11,19 +11,28 @@ import slide6 from '../assets/slideshow/6.jpeg'
 import kiln from '../assets/kiln.jpg'
 import kilnSunset from '../assets/kiln-sunset.avif'
 
+const maxBatchWrites = 500 // One Firestore write per guest
+
 export function RSVPForm({ onSubmitted }) {
+  const [guestIds, setGuestIds] = useState([0])
   const [sent, setSent] = useState(false)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
+  const multiple = guestIds.length > 1
+  const sendLabel = 'Send'
 
   if (sent) {
     return (
       <div className="confirm">
-        <p>Your response has been recorded. If anything changes, please submit the form again.</p>
+        <p>
+          {multiple ? `We've recorded responses for ${guestIds.length} guests.` : 'Your response has been recorded.'}
+          {' '}If anything changes, please submit the form again.
+        </p>
         <button
           type="button"
           className="btn confirm__button"
           onClick={() => {
+            setGuestIds([0])
             setSent(false)
             onSubmitted(false)
           }}
@@ -41,26 +50,24 @@ export function RSVPForm({ onSubmitted }) {
         e.preventDefault()
         if (sending) return
 
-        const form = e.currentTarget
-        const formData = new FormData(form)
-        const name = formData.get('name').trim()
-        if (!name || name.length >= 100) {
-          setError('Please enter a name shorter than 100 characters.')
-          return
-        }
-
+        const formData = new FormData(e.currentTarget)
         const message = formData.get('message').trim()
 
         setSending(true)
         setError('')
         try {
-          await addDoc(collection(db, 'rsvps'), {
-            name,
-            attending: formData.get('attending') === 'yes',
-            dietary: formData.get('dietary').trim(),
-            message,
-            createdAt: serverTimestamp(),
-          })
+          const rsvps = collection(db, 'rsvps')
+          const batch = writeBatch(db)
+          for (const id of guestIds) {
+            batch.set(doc(rsvps), {
+              name: formData.get(`name-${id}`).trim(),
+              attending: formData.get(`attending-${id}`) === 'yes',
+              dietary: formData.get(`dietary-${id}`).trim(),
+              message,
+              createdAt: serverTimestamp(),
+            })
+          }
+          await batch.commit()
           setSent(true)
           onSubmitted(true)
         } catch (submitError) {
@@ -71,30 +78,68 @@ export function RSVPForm({ onSubmitted }) {
         }
       }}
     >
-      <label>
-        Full Name
-        <input name="name" autoComplete="name" maxLength={99} required />
-      </label>
-      <fieldset className="rsvp-attendance">
-        <legend>Attending?</legend>
-        <label className="radio">
-          <input type="radio" name="attending" value="yes" required /> Joyfully accept
-        </label>
-        <label className="radio">
-          <input type="radio" name="attending" value="no" /> Sadly decline
-        </label>
-      </fieldset>
-      <label>
-        Dietary requirements <span className="optional">(optional)</span>
-        <input name="dietary" maxLength={500} />
-      </label>
+      {guestIds.map((id, index) => (
+        <fieldset className="rsvp-guest" key={id} disabled={sending}>
+          {multiple && (
+            <legend>
+              Guest {index + 1}
+              <button
+                type="button"
+                className="rsvp-remove"
+                aria-label={`Remove guest ${index + 1}`}
+                disabled={sending}
+                onClick={event => {
+                  const nextId = guestIds[index + 1] ?? guestIds[index - 1]
+                  event.currentTarget.form.elements.namedItem(`name-${nextId}`).focus()
+                  setGuestIds(guestIds.filter(guestId => guestId !== id))
+                }}
+              >
+                Remove
+              </button>
+            </legend>
+          )}
+          <label>
+            Full Name
+            <input
+              name={`name-${id}`}
+              autoComplete={index === 0 ? 'name' : 'off'}
+              autoFocus={id !== 0}
+              maxLength={99}
+              pattern=".*\S.*"
+              title="Please enter a full name."
+              required
+            />
+          </label>
+          <fieldset className="rsvp-attendance">
+            <legend>Attending?</legend>
+            <label className="radio">
+              <input type="radio" name={`attending-${id}`} value="yes" required /> Joyfully accept
+            </label>
+            <label className="radio">
+              <input type="radio" name={`attending-${id}`} value="no" /> Sadly decline
+            </label>
+          </fieldset>
+          <label>
+            Dietary requirements <span className="optional">(optional)</span>
+            <input name={`dietary-${id}`} maxLength={500} />
+          </label>
+        </fieldset>
+      ))}
+      <button
+        type="button"
+        className="rsvp-add"
+        disabled={sending || guestIds.length >= maxBatchWrites}
+        onClick={() => setGuestIds([...guestIds, guestIds.at(-1) + 1])}
+      >
+        <Plus aria-hidden="true" size={18} /> Add another guest
+      </button>
       <label>
         Message for the couple <span className="optional">(optional)</span>
-        <textarea name="message" placeholder="A message, song request, or anything else..." rows="3" maxLength={1000} />
+        <textarea name="message" placeholder="A message, song request, or anything else..." rows="3" maxLength={1000} disabled={sending} />
       </label>
       {error && <p role="alert">{error}</p>}
       <button type="submit" className="btn" disabled={sending} aria-label={sending ? 'Sending RSVP' : undefined}>
-        {sending ? <LoaderCircle className="btn__spinner" aria-hidden="true" /> : 'Send'}
+        {sending ? <LoaderCircle className="btn__spinner" aria-hidden="true" /> : sendLabel}
       </button>
     </form>
   )
