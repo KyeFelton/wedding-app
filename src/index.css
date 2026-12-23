@@ -218,37 +218,69 @@ ol { padding: 0; list-style: none; }
 }
 .polaroid__hit:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; border-radius: 4px; }
 
-/* speech bubble (Lola's "Meow"): sits above the polaroid's top-right */
+.polaroid__photo { position: relative; }
 .polaroid__bubble-slot {
   position: absolute;
-  bottom:30%;
-  left: 65%;
+  inset: 0;
   pointer-events: none;
 }
 .bubble {
-  position: relative;
-  display: block;
-  margin-bottom: calc(0.5 * var(--m));
-  padding: calc(0.3 * var(--m)) calc(0.9 * var(--m)) calc(0.15 * var(--m));
+  /* Leave space for the frame's tilt and hover lift at the mobile crop. */
+  --room-left: calc(var(--tip-x) + 20%);
+  --room-right: calc(100% - var(--tip-x) + 20%);
+  --tail: 0.7em;
+  position: absolute;
+  left: var(--tip-x);
+  top: var(--tip-y);
+  width: max-content;
+  max-width: min(115%, 2 * min(var(--room-left), var(--room-right)));
+  padding: 0.22em 0.5em;
   background: #fff;
-  border-radius: calc(1.1 * var(--m));
-  box-shadow: 0 3px 8px rgba(50, 35, 15, 0.3);
+  border-radius: 0.95em;
+  filter: drop-shadow(0 2px 3px rgba(50, 35, 15, 0.25));
   color: var(--text);
-  font: 400 calc(1.2 * var(--m))/1.2 var(--font);
-  white-space: nowrap;
-  transform-origin: 10% 100%;
+  font: 400 max(11px, 0.82 * var(--m) * var(--fit, 1))/1.18 var(--font);
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   animation: bubble-pop 0.25s ease-out;
 }
+.bubble > span { display: block; }
+
+/* Rotate and pop around the tip, so it stays put as the text wraps. */
+.bubble[data-side="right"] {
+  max-width: calc(var(--room-right) - var(--tail));
+  translate: var(--tail) -50%;
+  transform-origin: calc(-1 * var(--tail)) 50%;
+}
+.bubble[data-side="left"] {
+  max-width: calc(var(--room-left) - var(--tail));
+  translate: calc(-100% - var(--tail)) -50%;
+  transform-origin: calc(100% + var(--tail)) 50%;
+}
+.bubble[data-side="above"] {
+  translate: -50% calc(-100% - var(--tail));
+  transform-origin: 50% calc(100% + var(--tail));
+}
+.bubble[data-side="below"] {
+  translate: -50% var(--tail);
+  transform-origin: 50% calc(-1 * var(--tail));
+}
+/* The curved base extends under the rounded end. One shadow follows the outline. */
 .bubble::after {
   content: '';
   position: absolute;
-  left: calc(-0.5 * var(--m));
-  top: 18%;
-  width: calc(0.6 * var(--m));
-  height: calc(0.6 * var(--m));
-  background: #fff;
-  clip-path: polygon(0 0, 100% 50%, 100% 100%);
+  z-index: -1;
+  left: 0;
+  top: 50%;
+  width: calc(2 * var(--tail));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: url('./assets/bubble-tail.svg') center / contain no-repeat;
 }
+.bubble[data-side="left"]::after { left: 100%; rotate: 180deg; }
+.bubble[data-side="above"]::after { left: 50%; top: 100%; rotate: -90deg; }
+.bubble[data-side="below"]::after { left: 50%; top: 0; rotate: 90deg; }
 @keyframes bubble-pop {
   from { opacity: 0; scale: 0.6; }
   to { opacity: 1; scale: 1; }
@@ -263,6 +295,8 @@ ol { padding: 0; list-style: none; }
    reflection up top and a soft shadow on the paper below. */
 .polaroid .pin {
   position: absolute;
+  z-index: 1;
+  pointer-events: none;
   top: calc(var(--k) * -11);
   left: 50%;
   width: calc(var(--k) * 30);

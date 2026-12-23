@@ -1,4 +1,4 @@
-import lola from '../assets/lola-2.jpeg'
+import lola from '../assets/slideshow/lola-slideshow/lola-1.jpeg'
 import './InviteHint.css'
 
 export default function InviteHint() {
