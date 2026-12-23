@@ -28,17 +28,6 @@ export function RSVPForm({ onSubmitted }) {
           {multiple ? `We've recorded responses for ${guestIds.length} guests.` : 'Your response has been recorded.'}
           {' '}If anything changes, please submit the form again.
         </p>
-        <button
-          type="button"
-          className="btn confirm__button"
-          onClick={() => {
-            setGuestIds([0])
-            setSent(false)
-            onSubmitted(false)
-          }}
-        >
-          RSVP for another
-        </button>
       </div>
     )
   }
@@ -61,6 +50,7 @@ export function RSVPForm({ onSubmitted }) {
           for (const id of guestIds) {
             batch.set(doc(rsvps), {
               name: formData.get(`name-${id}`).trim(),
+              email: formData.get(`email-${id}`).trim(),
               attending: formData.get(`attending-${id}`) === 'yes',
               dietary: formData.get(`dietary-${id}`).trim(),
               message,
@@ -107,6 +97,18 @@ export function RSVPForm({ onSubmitted }) {
               maxLength={99}
               pattern=".*\S.*"
               title="Please enter a full name."
+              required
+            />
+          </label>
+          <label>
+            Email address
+            <input
+              type="email"
+              name={`email-${id}`}
+              autoComplete={index === 0 ? 'email' : 'off'}
+              maxLength={254}
+              pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)+"
+              title="Please enter an email address such as name@example.com."
               required
             />
           </label>
