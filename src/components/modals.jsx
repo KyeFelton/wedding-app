@@ -101,7 +101,7 @@ export function RSVPForm({ onSubmitted }) {
             />
           </label>
           <label>
-            Email address
+            Email address <span className="optional">(optional)</span>
             <input
               type="email"
               name={`email-${id}`}
@@ -109,7 +109,6 @@ export function RSVPForm({ onSubmitted }) {
               maxLength={254}
               pattern="[^@\s]+@[^@\s.]+(\.[^@\s.]+)+"
               title="Please enter an email address such as name@example.com."
-              required
             />
           </label>
           <fieldset className="rsvp-attendance">
