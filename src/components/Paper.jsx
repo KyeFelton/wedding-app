@@ -8,7 +8,7 @@ export default function Paper() {
         <span className="sr-only">2 October 2027</span>
       </p>
       <p className="paper__venue">Ace Hotel</p>
-      <p className="paper__save">Please save the date</p>
+      <p className="paper__save">Please RSVP by June</p>
     </article>
   )
 }
